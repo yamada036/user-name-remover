@@ -1,3 +1,12 @@
+const blackRects = [
+    {
+        x: 50,
+        y: 50,
+        width: 200,
+        height: 40
+    }
+];
+
 function drawCanvas() {
 
     if (!currentImage) return;
@@ -5,20 +14,23 @@ function drawCanvas() {
     canvas.width = currentImage.width;
     canvas.height = currentImage.height;
 
-    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    ctx.drawImage(currentImage,0,0);
+    ctx.drawImage(currentImage, 0, 0);
 
-    // 黒い四角
     ctx.fillStyle = "black";
 
-    ctx.fillRect(
-        50,
-        50,
-        200,
-        40
-    );
+    for (const rect of blackRects) {
 
-    canvas.style.display="block";
+        ctx.fillRect(
+            rect.x,
+            rect.y,
+            rect.width,
+            rect.height
+        );
+
+    }
+
+    canvas.style.display = "block";
 
 }
